@@ -172,7 +172,7 @@
   .line-item .info .meas{font-size:12.5px; color:var(--muted); margin-top:4px;}
   .line-item .right{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px; white-space:nowrap;}
   .line-item .right b{font-size:15px;}
-  .line-item .icons{display:flex; gap:6px;}
+  .line-item .icons{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; max-width:172px;}
   .icon-btn{
     width:28px; height:28px; border-radius:7px; border:1.5px solid var(--border); background:#fff;
     display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--muted); font-size:13px;
@@ -211,6 +211,17 @@
     color:var(--text); font-size:15px; font-weight:700;
   }
   .status-chip{font-size:10.5px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--success-soft); color:var(--success); margin-left:8px;}
+  .status-chip.pendent{background:#eef1f2; color:var(--muted);}
+  .status-chip.enviat{background:var(--accent-soft); color:var(--accent);}
+  .status-chip.acceptat{background:var(--success-soft); color:var(--success);}
+  .status-chip.rebutjat{background:var(--danger-soft); color:var(--danger);}
+  .status-select{
+    font-size:11.5px; font-weight:700; text-transform:uppercase; border-radius:999px; padding:4px 10px;
+    border:1.5px solid var(--border); background:#eef1f2; color:var(--muted); cursor:pointer;
+  }
+  .status-select.enviat{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-soft);}
+  .status-select.acceptat{background:var(--success-soft); color:var(--success); border-color:var(--success-soft);}
+  .status-select.rebutjat{background:var(--danger-soft); color:var(--danger); border-color:var(--danger-soft);}
 
   .banner{
     background:#fff7e6; border:1px solid #f1d58a; color:#7a5b06; border-radius:10px; padding:10px 12px;
@@ -299,7 +310,14 @@
     </div>
 
     <div class="card">
-      <h2>Pressupost en curs <span class="tag" id="lines-count">0 partides</span></h2>
+      <h2>Pressupost en curs <span class="tag" id="lines-count">0 partides</span>
+        <select id="quote-status" class="status-select">
+          <option value="pendent">Pendent</option>
+          <option value="enviat">Enviat</option>
+          <option value="acceptat">Acceptat</option>
+          <option value="rebutjat">Rebutjat</option>
+        </select>
+      </h2>
       <div id="lines-list"></div>
       <div class="totals">
         <div class="r"><span>Subtotal</span><b id="t-subtotal">0,00 €</b></div>
@@ -322,7 +340,7 @@
     <div class="card">
       <h2>Pressupostos desats</h2>
       <div class="field">
-        <input type="text" id="hist-search" placeholder="Cerca pel nom del client...">
+        <input type="text" id="hist-search" placeholder="Cerca pel nom del client o de l'obra...">
       </div>
       <div class="hist-sort">
         <button type="button" class="hist-sort-btn" data-field="updatedAt">Data</button>
@@ -665,10 +683,17 @@ function freshState(){
     client:{obra:"",obraAdreca:"",name:"",phone:"",address:"",notes:"",lang:"ca",date:todayStr()},
     lines:[],
     ivaPct:21,
+    status:"pendent",
     draft:freshDraft(),
   };
 }
+const STATUS_LABELS = {pendent:"Pendent", enviat:"Enviat", acceptat:"Acceptat", rebutjat:"Rebutjat"};
 let state = freshState();
+let unsavedChanges = false;
+function markDirty(){ unsavedChanges = true; }
+window.addEventListener("beforeunload", (e)=>{
+  if(unsavedChanges){ e.preventDefault(); e.returnValue=""; }
+});
 let historyCache = [];
 
 /* ---------- Supabase: autenticació i dades compartides ---------- */
@@ -688,6 +713,7 @@ async function quoteRowToObj(row){
     client: row.client||{},
     lines,
     ivaPct,
+    status: row.status||"pendent",
     total: computeQuoteTotal(lines, ivaPct),
   };
 }
@@ -703,6 +729,7 @@ async function saveQuoteToSupabase(q){
       client: q.client,
       lines: q.lines,
       iva_pct: q.ivaPct,
+      status: q.status||"pendent",
     });
     if(error) throw error;
     return true;
@@ -945,6 +972,7 @@ document.getElementById("wz-next").addEventListener("click", async ()=>{
     state.lines.push(line);
     toast("Partida afegida.");
   }
+  markDirty();
   updateCatalog(d.catKey, d.subKey, sub.unit, price);
   state.draft = freshDraft();
   renderLines();
@@ -966,7 +994,7 @@ function renderLines(){
   if(state.lines.length===0){
     wrap.innerHTML='<p class="empty-note">Encara no hi ha cap partida. Afegeix-ne una a dalt.</p>';
   } else {
-    state.lines.forEach(line=>{
+    state.lines.forEach((line, idx)=>{
       const row=document.createElement("div"); row.className="line-item";
       const lineCat=catOf(line.catKey);
       if(lineCat) row.style.setProperty("--cat-color", lineCat.color);
@@ -980,7 +1008,10 @@ function renderLines(){
       const right=document.createElement("div"); right.className="right";
       const tot=document.createElement("b"); tot.textContent=money(line.lineTotal); right.appendChild(tot);
       const icons=document.createElement("div"); icons.className="icons";
+      icons.appendChild(iconButton("\u2191", "Puja", ()=>moveLine(line.id,-1)));
+      icons.appendChild(iconButton("\u2193", "Baixa", ()=>moveLine(line.id,1)));
       icons.appendChild(iconButton("\u270E", "Edita", ()=>editLine(line.id)));
+      icons.appendChild(iconButton("\u29C9", "Duplica", ()=>duplicateLine(line.id)));
       icons.appendChild(iconButton("\u2715", "Elimina", ()=>deleteLine(line.id)));
       right.appendChild(icons);
       row.appendChild(right);
@@ -1008,8 +1039,28 @@ function editLine(id){
 }
 function deleteLine(id){
   state.lines = state.lines.filter(l=>l.id!==id);
+  markDirty();
   renderLines();
   toast("Partida eliminada.");
+}
+function duplicateLine(id){
+  const line = state.lines.find(l=>l.id===id);
+  if(!line) return;
+  const idx = state.lines.findIndex(l=>l.id===id);
+  const copy = Object.assign({}, line, {id: uid(), attrsObj: Object.assign({}, line.attrsObj), dimsRaw: Object.assign({}, line.dimsRaw)});
+  state.lines.splice(idx+1, 0, copy);
+  markDirty();
+  renderLines();
+  toast("Partida duplicada.");
+}
+function moveLine(id, dir){
+  const idx = state.lines.findIndex(l=>l.id===id);
+  const newIdx = idx+dir;
+  if(idx<0 || newIdx<0 || newIdx>=state.lines.length) return;
+  const [line] = state.lines.splice(idx,1);
+  state.lines.splice(newIdx,0,line);
+  markDirty();
+  renderLines();
 }
 
 function computeTotals(){
@@ -1026,7 +1077,7 @@ function renderTotals(){
   document.getElementById("t-ivaamount").textContent = money(ivaAmount);
   document.getElementById("t-total").textContent = money(total);
 }
-document.getElementById("t-iva").addEventListener("input", renderTotals);
+document.getElementById("t-iva").addEventListener("input", ()=>{ markDirty(); renderTotals(); });
 
 /* ---------- Client fields binding ---------- */
 ["c-obra","c-obra-adreca","c-name","c-phone","c-address","c-notes","c-date"].forEach(id=>{
@@ -1036,7 +1087,7 @@ document.getElementById("t-iva").addEventListener("input", renderTotals);
 function syncClientField(el){
   const map={"c-obra":"obra","c-obra-adreca":"obraAdreca","c-name":"name","c-phone":"phone","c-address":"address","c-notes":"notes","c-date":"date"};
   const key=map[el.id];
-  if(key) state.client[key]=el.value;
+  if(key){ state.client[key]=el.value; markDirty(); }
 }
 function renderClient(){
   document.getElementById("c-obra").value = state.client.obra||"";
@@ -1062,7 +1113,8 @@ document.getElementById("btn-save").addEventListener("click", async ()=>{
   if(!sbReady){ toast("No es pot desar: inicia sessió primer."); return; }
   if(state.lines.length===0){ toast("Afegeix almenys una partida abans de desar."); return; }
   const {ivaPct} = computeTotals();
-  const ok = await saveQuoteToSupabase({quoteId:state.quoteId, createdAt:state.createdAt, client:state.client, lines:state.lines, ivaPct});
+  const ok = await saveQuoteToSupabase({quoteId:state.quoteId, createdAt:state.createdAt, client:state.client, lines:state.lines, ivaPct, status:state.status});
+  if(ok) unsavedChanges = false;
   toast(ok ? "Pressupost desat." : "No s'ha pogut desar.");
 });
 
@@ -1105,7 +1157,10 @@ document.getElementById("hist-search").addEventListener("input", (e)=>{
 /* Filtra primer (el que descarta la cerca) i ordena nomes el que queda. */
 function visibleHistory(){
   const q = historySearchQuery.trim().toLowerCase();
-  let arr = q ? historyCache.filter(item => ((item.client&&item.client.name)||"").toLowerCase().includes(q)) : historyCache.slice();
+  let arr = q ? historyCache.filter(item => {
+    const c = item.client||{};
+    return ((c.name||"").toLowerCase().includes(q)) || ((c.obra||"").toLowerCase().includes(q));
+  }) : historyCache.slice();
   const {field, dir} = historySort;
   arr.sort((a,b)=>{
     let va, vb;
@@ -1131,7 +1186,11 @@ function renderHistory(){
     const row=document.createElement("div"); row.className="hist-row";
     row.addEventListener("click", ()=>loadQuote(q));
     const info=document.createElement("div"); info.className="info";
-    const b=document.createElement("b"); b.textContent=(q.client&&q.client.name)?q.client.name:"(sense nom)"; info.appendChild(b);
+    const nameRow=document.createElement("div");
+    const b=document.createElement("b"); b.style.display="inline"; b.textContent=(q.client&&q.client.name)?q.client.name:"(sense nom)"; nameRow.appendChild(b);
+    const statusKey = q.status||"pendent";
+    const chip=document.createElement("span"); chip.className="status-chip "+statusKey; chip.textContent=STATUS_LABELS[statusKey]||statusKey; nameRow.appendChild(chip);
+    info.appendChild(nameRow);
     const sp=document.createElement("span"); sp.textContent=new Date(q.updatedAt||q.createdAt||Date.now()).toLocaleDateString("ca-ES")+" · "+(q.lines?q.lines.length:0)+" partides"; info.appendChild(sp);
     row.appendChild(info);
 
@@ -1150,8 +1209,10 @@ function renderHistory(){
 function loadQuote(q){
   state = Object.assign(freshState(), {
     quoteId:q.quoteId, createdAt:q.createdAt, client:Object.assign({lang:"ca",date:todayStr()}, q.client||{}), lines:q.lines||[], ivaPct:q.ivaPct||21,
+    status:q.status||"pendent",
   });
   document.getElementById("t-iva").value = state.ivaPct;
+  unsavedChanges = false;
   setTab("new");
   renderAll();
   toast("Pressupost carregat per editar.");
@@ -1163,6 +1224,7 @@ async function duplicateQuote(q){
     client: Object.assign({}, q.client||{}),
     lines: JSON.parse(JSON.stringify(q.lines||[])),
     ivaPct: q.ivaPct||21,
+    status: "pendent",
   };
   const ok = await saveQuoteToSupabase(newQuote);
   if(ok){
@@ -1355,9 +1417,20 @@ function renderAll(){
   renderWizard();
   renderLines();
   document.getElementById("t-iva").value = state.ivaPct;
+  renderStatusSelect();
   setTab(state.tab||"new");
   updateWaLink();
 }
+function renderStatusSelect(){
+  const sel = document.getElementById("quote-status");
+  sel.value = state.status||"pendent";
+  sel.className = "status-select "+(state.status||"pendent");
+}
+document.getElementById("quote-status").addEventListener("change", (e)=>{
+  state.status = e.target.value;
+  renderStatusSelect();
+  markDirty();
+});
 
 /* ---------- Entrada: pantalla de contrasenya compartida ---------- */
 document.getElementById("auth-submit").addEventListener("click", doLogin);
