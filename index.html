@@ -806,10 +806,10 @@ function renderWizard(){
       if(sub.unit==="m2"){
         measWrap.className="row2";
         measWrap.innerHTML =
-          '<div class="field"><label for="dim-w">Amplada (cm)</label><input type="number" id="dim-w" min="0" step="0.5"></div>'+
-          '<div class="field"><label for="dim-h">Alçada (cm)</label><input type="number" id="dim-h" min="0" step="0.5"></div>';
+          '<div class="field"><label for="dim-h">Alçada (cm)</label><input type="number" inputmode="decimal" id="dim-h" min="0" step="0.5"></div>'+
+          '<div class="field"><label for="dim-w">Amplada (cm)</label><input type="number" inputmode="decimal" id="dim-w" min="0" step="0.5"></div>';
       } else if(sub.unit==="ml"){
-        measWrap.innerHTML = '<div class="field"><label for="dim-len">Longitud (m)</label><input type="number" id="dim-len" min="0" step="0.1"></div>';
+        measWrap.innerHTML = '<div class="field"><label for="dim-len">Longitud (m)</label><input type="number" inputmode="decimal" id="dim-len" min="0" step="0.1"></div>';
       } else {
         measWrap.innerHTML = '<div class="field"><label for="dim-note">Mides / detall (opcional)</label><textarea id="dim-note" rows="1" class="autogrow"></textarea></div>';
       }
@@ -817,8 +817,8 @@ function renderWizard(){
 
       const qtyPrice=document.createElement("div"); qtyPrice.className="row2";
       qtyPrice.innerHTML =
-        '<div class="field"><label for="dim-qty">Unitats</label><input type="number" id="dim-qty" min="1" step="1" value="'+(d.qty||1)+'"></div>'+
-        '<div class="field"><label for="dim-price">Preu per unitat (€)</label><input type="number" id="dim-price" min="0" step="0.01" value="'+(d.price||"")+'"></div>';
+        '<div class="field"><label for="dim-qty">Unitats</label><input type="number" inputmode="numeric" id="dim-qty" min="1" step="1" value="'+(d.qty||1)+'"></div>'+
+        '<div class="field"><label for="dim-price">Preu per unitat (€)</label><input type="number" inputmode="decimal" id="dim-price" min="0" step="0.01" value="'+(d.price||"")+'"></div>';
       body.appendChild(qtyPrice);
 
       const notesField=document.createElement("div"); notesField.className="field";
