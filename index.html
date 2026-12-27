@@ -496,17 +496,66 @@ function trOption(attrKey, val, lang){
   if(lang!=="es" || !val) return val;
   return (ES_OPTION[attrKey] && ES_OPTION[attrKey][val]) || val;
 }
+/* ---------- Converteix els atributs d'una partida en una frase llegible
+   (en lloc de termes solts separats per "·"), en català o castellà. ---------- */
+function attrPhrase(attrKey, rawValue, value, lang){
+  const lower = value.charAt(0).toLowerCase()+value.slice(1);
+  if(lang==="es"){
+    switch(attrKey){
+      case "acabat": return "acabado "+value;
+      case "rpt": return rawValue==="Amb RPT" ? "con rotura de puente térmico" : "sin rotura de puente térmico";
+      case "vidre": return "vidrio "+lower;
+      case "persiana": return rawValue==="Sense persiana" ? "sin persiana" : "con "+lower;
+      case "motor": return lower;
+      case "lama": return "con "+lower;
+      case "teixit": return "con tejido de "+lower;
+      case "cambratipus": return "de tipo "+lower;
+      case "vidrecambra": return "con vidrio "+lower;
+      case "gruix": return "de "+value+" de grosor";
+      case "aspecte": return "acabado "+lower;
+      default: return value;
+    }
+  }
+  switch(attrKey){
+    case "acabat": return "acabat "+value;
+    case "rpt": return rawValue==="Amb RPT" ? "amb trencament de pont tèrmic" : "sense trencament de pont tèrmic";
+    case "vidre": return "vidre "+lower;
+    case "persiana": return rawValue==="Sense persiana" ? "sense persiana" : "amb "+lower;
+    case "motor": return lower;
+    case "lama": return "amb "+lower;
+    case "teixit": return "amb teixit de "+lower;
+    case "cambratipus": return "de tipus "+lower;
+    case "vidrecambra": return "amb vidre "+lower;
+    case "gruix": return "de "+value+" de gruix";
+    case "aspecte": return "acabat "+lower;
+    default: return value;
+  }
+}
+function joinNatural(arr, lang){
+  const list = arr.filter(Boolean);
+  if(list.length===0) return "";
+  if(list.length===1) return list[0];
+  const joinWord = lang==="es" ? "y" : "i";
+  return list.slice(0,-1).join(", ")+" "+joinWord+" "+list[list.length-1];
+}
+function buildAttrsPhrase(sub, attrsObj, lang){
+  const phrases = (sub.attrs||[]).map(k=>{
+    let rawValue, transKey;
+    if(k==="acabat"){
+      if(attrsObj.color){ rawValue=attrsObj.color; transKey="color"; }
+      else { rawValue=attrsObj.acabat; transKey="acabat"; }
+    } else { rawValue=attrsObj[k]; transKey=k; }
+    if(!rawValue) return "";
+    const value = lang==="es" ? trOption(transKey, rawValue, "es") : rawValue;
+    return attrPhrase(k, rawValue, value, lang);
+  });
+  return joinNatural(phrases, lang);
+}
 function lineOut(line, lang){
   if(lang!=="es") return {title:line.title, attrsText:line.attrsText, dimsText:line.dimsText};
   const sub = subOf(line.catKey, line.subKey);
   const title = trCatLabel(line.catKey,lang)+" — "+trSubLabel(line.catKey,line.subKey,lang);
-  const attrsText = (sub.attrs||[]).map(k=>{
-    if(k==="acabat"){
-      if(line.attrsObj.color) return trOption("color", line.attrsObj.color, lang);
-      return line.attrsObj.acabat ? trOption("acabat", line.attrsObj.acabat, lang) : "";
-    }
-    return line.attrsObj[k] ? trOption(k, line.attrsObj[k], lang) : "";
-  }).filter(Boolean).join(" · ");
+  const attrsText = buildAttrsPhrase(sub, line.attrsObj, "es");
   let dimsText;
   if(line.unit==="m2"){
     const w=parseFloat(line.dimsRaw.w)||0, h=parseFloat(line.dimsRaw.h)||0;
@@ -876,7 +925,7 @@ document.getElementById("wz-next").addEventListener("click", async ()=>{
   const {qty, dimsText} = computeMeasure(sub, d);
   const lineTotal = Math.round(price*qty*100)/100;
   const cat = catOf(d.catKey);
-  const attrsText = (sub.attrs||[]).map(k=> k==="acabat" ? (d.attrs.color || d.attrs.acabat) : d.attrs[k]).filter(Boolean).join(" · ");
+  const attrsText = buildAttrsPhrase(sub, d.attrs, "ca");
 
   const line = {
     id: d.editingLineId || uid(),
