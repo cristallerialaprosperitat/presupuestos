@@ -363,49 +363,49 @@
 /* ---------- Dades del sector: categories, subtipus i atributs ---------- */
 const CATS = [
   {key:"alumini", label:"Alumini", color:"var(--cat-alumini)", hint:"Finestres, portes, persianes, baranes, reixes...", subtypes:[
-    {key:"armari", label:"Armaris", unit:"unitat", attrs:["acabat","descripcio"]},
-    {key:"baranaalumini", label:"Baranes", unit:"ml", attrs:["acabat","descripcio"]},
-    {key:"sostrealumini", label:"Fals sostre", note:"Bany / lavabo", unit:"m2", attrs:["acabat","descripcio"]},
-    {key:"finestra", label:"Finestres", unit:"m2", attrs:["sistema","acabat","rpt","vidre","persiana","motor"]},
-    {key:"mallorquina", label:"Mallorquines", unit:"m2", attrs:["acabat","lama"]},
-    {key:"portaautomatica", label:"Porta automàtica", note:"Local / comerç", unit:"m2", attrs:["sistema","acabat","rpt","vidre"]},
-    {key:"portaentrada", label:"Porta d'entrada", note:"Habitatge", unit:"unitat", attrs:["acabat","rpt","descripcio"]},
-    {key:"porta", label:"Portes", note:"Balcó / corredora", unit:"m2", attrs:["sistema","acabat","rpt","vidre","persiana","motor"]},
-    {key:"reixa", label:"Reixes", unit:"m2", attrs:["acabat","descripcio"]},
-    {key:"valla", label:"Separació terrassa", note:"Lama o vidre", unit:"ml", attrs:["acabat","descripcio"]},
-    {key:"especial", label:"Treball especial", unit:"unitat", attrs:["descripcio"]},
+    {key:"armari", label:"Armaris", singular:"Armari d'alumini", singularEs:"Armario de aluminio", unit:"unitat", attrs:["acabat","descripcio"]},
+    {key:"baranaalumini", label:"Baranes", singular:"Barana d'alumini", singularEs:"Barandilla de aluminio", unit:"ml", attrs:["acabat","descripcio"]},
+    {key:"sostrealumini", label:"Fals sostre", singular:"Fals sostre d'alumini", singularEs:"Falso techo de aluminio", note:"Bany / lavabo", unit:"m2", attrs:["acabat","descripcio"]},
+    {key:"finestra", label:"Finestres", singular:"Finestra d'alumini", singularEs:"Ventana de aluminio", unit:"m2", attrs:["sistema","acabat","rpt","vidre","persiana","motor"]},
+    {key:"mallorquina", label:"Mallorquines", singular:"Mallorquina d'alumini", singularEs:"Persiana mallorquina de aluminio", unit:"m2", attrs:["acabat","lama"]},
+    {key:"portaautomatica", label:"Porta automàtica", singular:"Porta automàtica d'alumini", singularEs:"Puerta automática de aluminio", note:"Local / comerç", unit:"m2", attrs:["sistema","acabat","rpt","vidre"]},
+    {key:"portaentrada", label:"Porta d'entrada", singular:"Porta d'entrada d'alumini", singularEs:"Puerta de entrada de aluminio", note:"Habitatge", unit:"unitat", attrs:["acabat","rpt","descripcio"]},
+    {key:"porta", label:"Portes", singular:"Porta d'alumini", singularEs:"Puerta de aluminio", note:"Balcó / corredora", unit:"m2", attrs:["sistema","acabat","rpt","vidre","persiana","motor"]},
+    {key:"reixa", label:"Reixes", singular:"Reixa d'alumini", singularEs:"Reja de aluminio", unit:"m2", attrs:["acabat","descripcio"]},
+    {key:"valla", label:"Separació terrassa", singular:"Separació de terrassa d'alumini", singularEs:"Separación de terraza de aluminio", note:"Lama o vidre", unit:"ml", attrs:["acabat","descripcio"]},
+    {key:"especial", label:"Treball especial", singular:"Treball especial d'alumini", singularEs:"Trabajo especial de aluminio", unit:"unitat", attrs:["descripcio"]},
   ]},
   {key:"mampares", label:"Mampares", color:"var(--cat-mampares)", hint:"Dutxa, banyera, cortina de vidre...", subtypes:[
-    {key:"abatible", label:"Abatible", unit:"m2", attrs:["vidre","acabat"]},
-    {key:"angular", label:"Angular", unit:"m2", attrs:["vidre","acabat"]},
-    {key:"corredera", label:"Corredera", unit:"m2", attrs:["vidre","acabat"]},
-    {key:"cortina", label:"Cortina de vidre", note:"Tancament de terrassa", unit:"ml", attrs:["vidre","acabat"]},
-    {key:"fixa", label:"Fixa", unit:"m2", attrs:["vidre","acabat"]},
-    {key:"especial", label:"Treball especial", unit:"unitat", attrs:["descripcio"]},
+    {key:"abatible", label:"Abatible", singular:"Mampara abatible", singularEs:"Mampara abatible", unit:"m2", attrs:["vidre","acabat"]},
+    {key:"angular", label:"Angular", singular:"Mampara angular", singularEs:"Mampara angular", unit:"m2", attrs:["vidre","acabat"]},
+    {key:"corredera", label:"Corredera", singular:"Mampara corredera", singularEs:"Mampara corredera", unit:"m2", attrs:["vidre","acabat"]},
+    {key:"cortina", label:"Cortina de vidre", singular:"Cortina de vidre", singularEs:"Cortina de cristal", note:"Tancament de terrassa", unit:"ml", attrs:["vidre","acabat"]},
+    {key:"fixa", label:"Fixa", singular:"Mampara fixa", singularEs:"Mampara fija", unit:"m2", attrs:["vidre","acabat"]},
+    {key:"especial", label:"Treball especial", singular:"Treball especial de mampara", singularEs:"Trabajo especial de mampara", unit:"unitat", attrs:["descripcio"]},
   ]},
   {key:"mosquiteres", label:"Mosquiteres", color:"var(--cat-mosquiteres)", hint:"Corredera, enrotllable, plissada, fixa...", subtypes:[
-    {key:"corredera", label:"Corredera", unit:"m2", attrs:["acabat","teixit"]},
-    {key:"enrotllable", label:"Enrotllable", unit:"m2", attrs:["acabat","teixit"]},
-    {key:"fixa", label:"Fixa / practicable", unit:"m2", attrs:["acabat","teixit"]},
-    {key:"plissada", label:"Plissada", unit:"m2", attrs:["acabat","teixit"]},
-    {key:"especial", label:"Treball especial", unit:"unitat", attrs:["descripcio"]},
+    {key:"corredera", label:"Corredera", singular:"Mosquitera corredera", singularEs:"Mosquitera corredera", unit:"m2", attrs:["acabat","teixit"]},
+    {key:"enrotllable", label:"Enrotllable", singular:"Mosquitera enrotllable", singularEs:"Mosquitera enrollable", unit:"m2", attrs:["acabat","teixit"]},
+    {key:"fixa", label:"Fixa / practicable", singular:"Mosquitera fixa / practicable", singularEs:"Mosquitera fija / practicable", unit:"m2", attrs:["acabat","teixit"]},
+    {key:"plissada", label:"Plissada", singular:"Mosquitera plissada", singularEs:"Mosquitera plisada", unit:"m2", attrs:["acabat","teixit"]},
+    {key:"especial", label:"Treball especial", singular:"Treball especial de mosquitera", singularEs:"Trabajo especial de mosquitera", unit:"unitat", attrs:["descripcio"]},
   ]},
   {key:"vidre", label:"Vidre", color:"var(--cat-vidre)", hint:"Vidres, miralls, baranes, portes, sostres, escales, decoratius, disseny...", subtypes:[
-    {key:"baranavidre", label:"Barana", unit:"ml", attrs:["gruix","descripcio"]},
-    {key:"cambra", label:"Càmera", note:"Doble / triple", unit:"m2", attrs:["cambratipus","vidrecambra","gruix","aspecte"]},
-    {key:"decoratiu", label:"Decoratiu / imprès", unit:"m2", attrs:["descripcio"]},
-    {key:"escala", label:"Escales", unit:"unitat", attrs:["gruix","descripcio"]},
-    {key:"laminat", label:"Laminat", note:"Seguretat", unit:"m2", attrs:["gruix","aspecte"]},
-    {key:"mirall", label:"Miralls", unit:"m2", attrs:["aspecte"]},
-    {key:"portavidre", label:"Porta de vidre", note:"Sense marc", unit:"m2", attrs:["sistema","gruix","aspecte"]},
-    {key:"sostrevidre", label:"Sostre / claraboia", unit:"m2", attrs:["gruix","aspecte"]},
-    {key:"taula", label:"Taules i prestatges", unit:"unitat", attrs:["gruix","descripcio"]},
-    {key:"temperat", label:"Temperat", unit:"m2", attrs:["gruix","aspecte"]},
-    {key:"vitrina", label:"Vitrina / aparador", unit:"unitat", attrs:["gruix","descripcio"]},
-    {key:"especial", label:"Treball especial", unit:"unitat", attrs:["descripcio"]},
+    {key:"baranavidre", label:"Barana", singular:"Barana de vidre", singularEs:"Barandilla de cristal", unit:"ml", attrs:["gruix","descripcio"]},
+    {key:"cambra", label:"Càmera", singular:"Vidre de càmera", singularEs:"Cristal de cámara", note:"Doble / triple", unit:"m2", attrs:["cambratipus","vidrecambra","gruix","aspecte"]},
+    {key:"decoratiu", label:"Decoratiu / imprès", singular:"Vidre decoratiu / imprès", singularEs:"Cristal decorativo / impreso", unit:"m2", attrs:["descripcio"]},
+    {key:"escala", label:"Escales", singular:"Escala de vidre", singularEs:"Escalera de cristal", unit:"unitat", attrs:["gruix","descripcio"]},
+    {key:"laminat", label:"Laminat", singular:"Vidre laminat", singularEs:"Cristal laminado", note:"Seguretat", unit:"m2", attrs:["gruix","aspecte"]},
+    {key:"mirall", label:"Miralls", singular:"Mirall", singularEs:"Espejo", unit:"m2", attrs:["aspecte"]},
+    {key:"portavidre", label:"Porta de vidre", singular:"Porta de vidre", singularEs:"Puerta de cristal", note:"Sense marc", unit:"m2", attrs:["sistema","gruix","aspecte"]},
+    {key:"sostrevidre", label:"Sostre / claraboia", singular:"Sostre de vidre / claraboia", singularEs:"Techo de cristal / claraboya", unit:"m2", attrs:["gruix","aspecte"]},
+    {key:"taula", label:"Taules i prestatges", singular:"Taula o prestatge de vidre", singularEs:"Mesa o estante de cristal", unit:"unitat", attrs:["gruix","descripcio"]},
+    {key:"temperat", label:"Temperat", singular:"Vidre temperat", singularEs:"Cristal templado", unit:"m2", attrs:["gruix","aspecte"]},
+    {key:"vitrina", label:"Vitrina / aparador", singular:"Vitrina / aparador de vidre", singularEs:"Vitrina / aparador de cristal", unit:"unitat", attrs:["gruix","descripcio"]},
+    {key:"especial", label:"Treball especial", singular:"Treball especial de vidre", singularEs:"Trabajo especial de cristal", unit:"unitat", attrs:["descripcio"]},
   ]},
   {key:"altres", label:"Altres / instal·lacions", color:"var(--cat-altres)", hint:"Obra especial a mida", subtypes:[
-    {key:"especial", label:"Obra especial", note:"A mida", unit:"unitat", attrs:["descripcio"]},
+    {key:"especial", label:"Obra especial", singular:"Obra especial", singularEs:"Obra especial", note:"A mida", unit:"unitat", attrs:["descripcio"]},
   ]},
 ];
 
@@ -508,6 +508,9 @@ function trSubLabel(catKey, subKey, lang){
   const sub = subOf(catKey, subKey);
   return lang==="es" ? (ES_SUB[catKey+"."+subKey]||sub.label) : sub.label;
 }
+function trSingular(sub, lang){
+  return lang==="es" ? (sub.singularEs||sub.singular) : sub.singular;
+}
 function trOption(attrKey, val, lang){
   if(lang!=="es" || !val) return val;
   return (ES_OPTION[attrKey] && ES_OPTION[attrKey][val]) || val;
@@ -555,7 +558,7 @@ function joinNatural(arr, lang){
   return list.slice(0,-1).join(", ")+" "+joinWord+" "+list[list.length-1];
 }
 function buildAttrsPhrase(sub, attrsObj, lang){
-  const phrases = (sub.attrs||[]).map(k=>{
+  const phrases = (sub.attrs||[]).filter(k=>k!=="sistema").map(k=>{
     let rawValue, transKey;
     if(k==="acabat"){
       if(attrsObj.color){ rawValue=attrsObj.color; transKey="color"; }
@@ -567,10 +570,16 @@ function buildAttrsPhrase(sub, attrsObj, lang){
   });
   return joinNatural(phrases, lang);
 }
+function buildLineTitle(sub, attrsObj, lang){
+  const noun = trSingular(sub, lang);
+  if(!attrsObj.sistema) return noun;
+  const value = lang==="es" ? trOption("sistema", attrsObj.sistema, "es") : attrsObj.sistema;
+  return noun+" "+value.charAt(0).toLowerCase()+value.slice(1);
+}
 function lineOut(line, lang){
   if(lang!=="es") return {title:line.title, attrsText:line.attrsText, dimsText:line.dimsText};
   const sub = subOf(line.catKey, line.subKey);
-  const title = trCatLabel(line.catKey,lang)+" — "+trSubLabel(line.catKey,line.subKey,lang);
+  const title = buildLineTitle(sub, line.attrsObj, "es");
   const attrsText = buildAttrsPhrase(sub, line.attrsObj, "es");
   let dimsText;
   if(line.unit==="m2"){
@@ -949,13 +958,13 @@ document.getElementById("wz-next").addEventListener("click", async ()=>{
   if(!price || price<=0){ toast("Posa un preu més gran que 0."); return; }
   const {qty, dimsText} = computeMeasure(sub, d);
   const lineTotal = Math.round(price*qty*100)/100;
-  const cat = catOf(d.catKey);
   const attrsText = buildAttrsPhrase(sub, d.attrs, "ca");
+  const title = buildLineTitle(sub, d.attrs, "ca");
 
   const line = {
     id: d.editingLineId || uid(),
     catKey:d.catKey, subKey:d.subKey,
-    title: cat.label+" — "+sub.label,
+    title,
     attrsText, attrsObj: Object.assign({}, d.attrs),
     dimsText, dimsRaw: {w:d.w, h:d.h, length:d.length},
     unit:sub.unit, notes:d.notes||"",
@@ -1314,7 +1323,7 @@ document.getElementById("btn-pdf").addEventListener("click", async ()=>{
     state.lines.forEach(line=>{
       if(y>265){ doc.addPage(); y=20; }
       const out = lineOut(line, lang);
-      const titleTxt = out.title + (out.attrsText? " — "+out.attrsText : "") + (line.notes? " ("+line.notes+")" : "");
+      const titleTxt = out.title + (out.attrsText? ", "+out.attrsText : "") + (line.notes? " ("+line.notes+")" : "");
       const titleLines = doc.splitTextToSize(titleTxt, 92);
       doc.text(titleLines, colX[0], y);
       doc.text(doc.splitTextToSize(out.dimsText, 32), colX[1], y);
@@ -1374,7 +1383,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   const {subtotal, ivaPct, ivaAmount, total} = computeTotals();
   const rows = ["Descripció\tMides/Uds.\tPreu\tImport"];
   state.lines.forEach(line=>{
-    const title = line.title + (line.attrsText? " - "+line.attrsText : "") + (line.notes? " ("+line.notes+")" : "");
+    const title = line.title + (line.attrsText? ", "+line.attrsText : "") + (line.notes? " ("+line.notes+")" : "");
     rows.push([title, line.dimsText, line.price.toFixed(2), line.lineTotal.toFixed(2)].join("\t"));
   });
   rows.push("");
@@ -1396,7 +1405,7 @@ function updateWaLink(){
   const T = OUT_I18N[lang];
   const lines = state.lines.map(l=>{
     const out = lineOut(l, lang);
-    return "• "+out.title+(out.attrsText?" ("+out.attrsText+")":"")+(l.notes?" — "+l.notes:"")+": "+money(l.lineTotal);
+    return "• "+out.title+(out.attrsText?", "+out.attrsText:"")+(l.notes?" — "+l.notes:"")+": "+money(l.lineTotal);
   }).join("\n");
   const text = T.waTitle+(state.client.name?" — "+state.client.name:"")+"\n\n"+lines+"\n\n"+T.total+": "+money(total)+
     "\n\n"+T.waFooter;
